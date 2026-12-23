@@ -70,7 +70,7 @@ dialog{margin:auto}
   <h1>Lidia <span>Gastrô</span></h1>
   <p>Receitas para reunir quem você ama em volta da mesa.</p>
   <div class="bar">
-    <button class="go" id="nova" disabled>Nova receita</button>
+    <button class="go" id="nova" hidden>Nova receita</button>
     <button type="button" id="contaBtn">Entrar</button>
   </div>
   <details style="margin-top:16px;text-align:inherit"><summary aria-label="Cores do site" title="Cores do site" style="list-style:none;display:inline-grid;place-items:center;width:48px;height:48px;border:1px solid var(--p);border-radius:50%"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.500-2.200-.6-1.500.2-2.800 2-2.800H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10Z"/><g fill="currentColor"><circle cx="7.500" cy="11" r="1.200"/><circle cx="10" cy="7.500" r="1.200"/><circle cx="14.500" cy="7.500" r="1.200"/><circle cx="17" cy="11" r="1.200"/></g></svg></summary><div id="temas"></div></details>
@@ -94,19 +94,17 @@ dialog{margin:auto}
 <label>Nome<input name="nome" required maxlength="100"></label>
 <label>Ingredientes (um por linha)<textarea name="ing" rows="5" required maxlength="5000"></textarea></label>
 <label>Modo de preparo<textarea name="modo" rows="5" required maxlength="10000"></textarea></label>
-<label>Foto da receita (opcional)<input type="file" name="fotoArq" accept="image/*"></label>
 <label style="display:none">Tipo (identificado automaticamente)<select name="tipo" disabled></select></label>
 <div class="bar"><button class="go">Salvar receita</button><button type="button" onclick="ed.close()">Cancelar</button></div>
 <p id="erro" role="alert"></p>
 </form></dialog>
 
 <dialog id="authDlg"><form id="authForm">
-<h2>Entrar no Lidia Gastrô</h2>
+<h2>Entrar</h2>
 <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
 <label>Senha<input type="password" name="password" required minlength="6" autocomplete="current-password"></label>
 <div class="bar">
-  <button class="go" type="submit" id="authEntrar">Entrar</button>
-  <button type="button" id="authCadastrar">Criar conta</button>
+  <button class="go" type="submit">Entrar</button>
   <button type="button" onclick="authDlg.close()">Fechar</button>
 </div>
 <p id="authErro" role="alert"></p>
@@ -116,7 +114,7 @@ dialog{margin:auto}
 <script>
 const SUPABASE_URL = 'COLE_AQUI_A_SUPABASE_URL';
 const SUPABASE_ANON_KEY = 'COLE_AQUI_A_SUPABASE_ANON_KEY';
-const BUCKET_FOTOS = 'fotos-receitas';
+const MEU_UID = 'd52c9263-b3aa-4330-9398-45a79c06b9dd';
 
 const $=i=>document.getElementById(i),ver=$('ver'),ed=$('ed'),f=$('f'),authDlg=$('authDlg'),authForm=$('authForm');
 const TEMAS=[['Floresta', '#0f2a22', '#163a2f', '#f3ead8', '#d9ae6b', '#1b1408'], ['Brasa', '#121010', '#1e1b1a', '#f4ece2', '#e89048', '#1c0f04'], ['Carmim', '#120e0e', '#201818', '#f5ece4', '#e0605a', '#1c0505'], ['Cacau', '#24160f', '#332218', '#f5e9da', '#d8a878', '#22130a'], ['Adega', '#220d15', '#32151f', '#f6e8e8', '#d9a08c', '#240c10'], ['Marinho', '#0e1a2c', '#172740', '#eef0f4', '#d5b878', '#141004'], ['Petróleo', '#082a30', '#0f3a42', '#eaf4f1', '#e0b080', '#1d1206'], ['Oliva', '#242a16', '#323a20', '#f3f0dc', '#d8c46c', '#1c1a06'], ['Ameixa', '#1f1226', '#2d1c36', '#f2eaf4', '#d4a6c8', '#22101e'], ['Grafite', '#1b1d20', '#282b2f', '#efeee9', '#c8b896', '#17130a'], ['Marfim', '#f5efe4', '#fffaf1', '#241c17', '#9e2a2b', '#fff'], ['Sálvia', '#eef0e8', '#fbfcf7', '#1f2a22', '#3f6148', '#fff'], ['Linho', '#f4f1ec', '#fff', '#272320', '#7a5232', '#fff'], ['Areia', '#efe6d6', '#faf5ea', '#2b231a', '#805f24', '#fff'], ['Porcelana', '#eef1f4', '#fff', '#1a2533', '#274c77', '#fff'], ['Rosé', '#f6ecea', '#fff8f6', '#2e1c1e', '#8e3b50', '#fff'], ['Esmeralda', '#062b26', '#0c3c35', '#eef7f1', '#e3c27a', '#1c1404'], ['Vinho e ouro', '#2a0a12', '#3d111c', '#f8ecea', '#e0b566', '#221504'], ['Noite azul', '#0a1022', '#131c36', '#eef0fa', '#c9a5e8', '#1a0f26'], ['Café com caramelo', '#1b120d', '#2a1d15', '#f4e8da', '#e6a85c', '#221304'], ['Terracota', '#3a1a12', '#4c261b', '#fbeee6', '#f0b48a', '#2a1005'], ['Preto e pérola', '#0c0c0d', '#19191b', '#f2f0ec', '#e6d9c3', '#17130c'], ['Lavanda', '#f2eef7', '#fdfbff', '#261e33', '#5b4480', '#fff'], ['Pêssego', '#fbeee6', '#fff9f5', '#33201a', '#9a4a2c', '#fff'], ['Menta', '#e9f4ee', '#fafffc', '#14291f', '#1f6650', '#fff'], ['Champanhe', '#f7f0e1', '#fffcf4', '#2b2415', '#765a1c', '#fff']];
@@ -134,98 +132,71 @@ const sbConfigOk = SUPABASE_URL.startsWith('http') && !SUPABASE_URL.includes('CO
 const sb = sbConfigOk && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
 let itens=[],filtro='Todas',usuario=null,atual=null,manual=false;
-const MARCA=$('prato').innerHTML;
-
-function urlFoto(path){
-  if(!path)return '';
-  if(path.startsWith('http')||path.startsWith('data:'))return path;
-  if(sb)return sb.storage.from(BUCKET_FOTOS).getPublicUrl(path).data.publicUrl;
-  return '';
-}
+const ehDono = ()=>Boolean(usuario && usuario.id === MEU_UID);
 
 function capa(r,p){
-  const src = urlFoto(r.foto);
-  if(src){const i=el('img',null,p);i.className='foto';i.src=src;i.alt=r.nome}
-  else{const d=el('span',(r.nome||'R')[0].toUpperCase(),p);d.className='foto';d.setAttribute('aria-hidden','true')}
+  const d=el('span',(r.nome||'R')[0].toUpperCase(),p);
+  d.className='foto';
+  d.setAttribute('aria-hidden','true');
+}
+
+function atualizarBotoes(){
+  $('nova').hidden = !ehDono();
+  $('contaBtn').textContent = usuario ? 'Sair' : 'Entrar';
 }
 
 function desenhar(){
   const q=norm($('q').value.trim());
   const F=$('filtros');F.textContent='';
   ['Todas',...TIPOS.filter(t=>itens.some(r=>r.tipo==t))].forEach(t=>{const b=el('button',t,F);b.className='chip';b.setAttribute('aria-pressed',t==filtro);b.onclick=()=>{filtro=t;desenhar()}});
-  const P=$('prato'),h=itens.find(r=>r.foto);P.innerHTML=MARCA;if(h){P.textContent='';capa(h,P)}
   const L=$('lista');L.textContent='';
   const vis=itens.filter(r=>(filtro=='Todas'||r.tipo==filtro)&&norm(r.nome+' '+r.ing+' '+r.tipo).includes(q)).sort((a,b)=>a.nome.localeCompare(b.nome,'pt'));
   vis.forEach(r=>{const b=el('button',null,L);b.className='rec';capa(r,b);el('h3',r.nome,b);el('p',r.tipo,b);b.onclick=()=>abrir(r)});
-  $('vazio').textContent=vis.length?'':itens.length?'Nenhuma receita encontrada. Tente outra busca ou tipo.':'Seu caderno está vazio. Toque em “Nova receita” para começar.';
+  $('vazio').textContent=vis.length?'':itens.length?'Nenhuma receita encontrada. Tente outra busca ou tipo.':'Nenhuma receita cadastrada ainda.';
 }
-
-function localSalvar(){try{localStorage.setItem('lg-receitas',JSON.stringify(itens))}catch(e){}}
-function localCarregar(){try{itens=JSON.parse(localStorage.getItem('lg-receitas'))||[]}catch(e){itens=[]}}
 
 async function buscarReceitas(){
-  if(!sb || !usuario){localCarregar();desenhar();return}
-  const {data,error}=await sb.from('receitas').select('*').eq('user_id',usuario.id).order('atualizado_em',{ascending:false});
-  if(error){$('aviso').textContent='Erro ao carregar receitas da nuvem.';localCarregar();desenhar();return}
+  if(!sb){desenhar();return}
+  const {data,error}=await sb.from('receitas').select('*').order('atualizado_em',{ascending:false});
+  if(error){$('aviso').textContent='Erro ao carregar receitas.';return}
   itens=data||[];
-  localSalvar();
-  $('aviso').textContent=`Sincronizado com ${usuario.email}`;
+  $('aviso').textContent = ehDono() ? 'Modo edição ativo.' : '';
   desenhar();
-}
-
-async function enviarFoto(arq,id){
-  const ext=(arq.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
-  const path=`${usuario.id}/${id}.${ext}`;
-  const {error}=await sb.storage.from(BUCKET_FOTOS).upload(path,arq,{upsert:true});
-  if(error)throw error;
-  return path;
-}
-
-async function soltarFoto(path){
-  if(!path || !sb || !usuario || path.startsWith('http') || path.startsWith('data:'))return;
-  try{await sb.storage.from(BUCKET_FOTOS).remove([path])}catch(e){}
 }
 
 async function gravar(id,d){
-  if(sb && usuario){
-    const payload={...d,id,user_id:usuario.id,atualizado_em:new Date().toISOString()};
-    const {error}=await sb.from('receitas').upsert(payload);
-    if(error)throw error;
-    await buscarReceitas();
-    return;
-  }
-  itens=itens.filter(r=>r.id!=id).concat({...d,id});
-  localSalvar();
-  desenhar();
+  if(!sb || !ehDono())throw new Error('Apenas o proprietário pode salvar receitas.');
+  const payload={...d,id,user_id:MEU_UID,atualizado_em:new Date().toISOString()};
+  const {error}=await sb.from('receitas').upsert(payload);
+  if(error)throw error;
+  await buscarReceitas();
 }
 
 async function apagar(id){
-  if(sb && usuario){
-    const {error}=await sb.from('receitas').delete().eq('id',id).eq('user_id',usuario.id);
-    if(error)throw error;
-    await buscarReceitas();
-    return;
-  }
-  itens=itens.filter(r=>r.id!=id);
-  localSalvar();
-  desenhar();
+  if(!sb || !ehDono())throw new Error('Apenas o proprietário pode excluir receitas.');
+  const {error}=await sb.from('receitas').delete().eq('id',id).eq('user_id',MEU_UID);
+  if(error)throw error;
+  await buscarReceitas();
 }
 
 function abrir(r){
   ver.textContent='';capa(r,ver);el('h2',r.nome,ver);el('p',r.tipo,ver);el('h3','Ingredientes',ver);el('pre',r.ing,ver);el('h3','Modo de preparo',ver);el('pre',r.modo,ver);
   const bar=el('div',null,ver);bar.className='bar';
   el('button','Fechar',bar).onclick=()=>ver.close();
-  el('button','Editar',bar).onclick=()=>{ver.close();editar(r)};
-  const x=el('button','Excluir',bar);let c=false;
-  x.onclick=async()=>{
-    if(!c){c=true;x.textContent='Confirmar exclusão';return}
-    try{await apagar(r.id);await soltarFoto(r.foto);ver.close()}
-    catch(e){x.textContent='Não foi possível excluir'}
-  };
+  if(ehDono()){
+    el('button','Editar',bar).onclick=()=>{ver.close();editar(r)};
+    const x=el('button','Excluir',bar);let c=false;
+    x.onclick=async()=>{
+      if(!c){c=true;x.textContent='Confirmar exclusão';return}
+      try{await apagar(r.id);ver.close()}
+      catch(e){x.textContent='Não foi possível excluir'}
+    };
+  }
   ver.showModal();
 }
 
 function editar(r){
+  if(!ehDono())return;
   atual=r;manual=false;f.reset();$('st').textContent='';$('erro').textContent='';
   $('ft').textContent=r?'Editar receita':'Nova receita';
   if(r)['nome','ing','modo','tipo'].forEach(k=>f.elements[k].value=r[k]||'');
@@ -241,25 +212,16 @@ f.onsubmit=async e=>{
   const d={};['nome','ing','modo','tipo'].forEach(k=>d[k]=f.elements[k].value.trim());
   if(!manual)d.tipo=classificar(d.nome,d.ing);
   const id=atual?atual.id:'r'+Date.now();
-  const antiga=atual&&atual.foto;
-  const arq=f.elements.fotoArq.files[0];
   const bt=f.querySelector('.go');
-  d.foto=antiga||null;
   bt.disabled=true;
   try{
-    if(arq){
-      if(!sb || !usuario)throw new Error('Faça login para enviar foto');
-      $('erro').textContent='Enviando foto…';
-      d.foto=await enviarFoto(arq,id);
-    }
     $('erro').textContent='Salvando…';
     await gravar(id,d);
-    if(antiga && d.foto && d.foto!==antiga)await soltarFoto(antiga);
     bt.disabled=false;
     ed.close();
   }catch(x){
     bt.disabled=false;
-    $('erro').textContent=x.message||'Não foi possível salvar. Tente novamente.';
+    $('erro').textContent=x.message||'Não foi possível salvar.';
   }
 };
 
@@ -304,40 +266,26 @@ authForm.onsubmit=async e=>{
   authDlg.close();
 };
 
-$('authCadastrar').onclick=async()=>{
-  $('authErro').textContent='Criando conta…';
-  const {error}=await sb.auth.signUp({
-    email:authForm.elements.email.value.trim(),
-    password:authForm.elements.password.value
-  });
-  if(error){$('authErro').textContent=error.message;return}
-  $('authErro').textContent='Conta criada. Se o e-mail exigir confirmação, valide na caixa de entrada e entre.';
-};
-
 (async()=>{
-  $('nova').disabled=false;
   if(!sb){
-    localCarregar();
-    $('aviso').textContent='Modo local ativo (cole URL e chave do Supabase para sincronizar).';
+    $('aviso').textContent='Configure SUPABASE_URL e SUPABASE_ANON_KEY no código.';
     desenhar();
     return;
   }
   const {data:{session}}=await sb.auth.getSession();
   usuario=session?.user||null;
-  $('contaBtn').textContent=usuario?'Sair':'Entrar';
-  if(!usuario){
-    localCarregar();
-    $('aviso').textContent='Entre na sua conta para sincronizar receitas e fotos entre aparelhos.';
-    desenhar();
-  }else{
-    await buscarReceitas();
-  }
+  atualizarBotoes();
+  await buscarReceitas();
   sb.auth.onAuthStateChange(async(_ev,sess)=>{
     usuario=sess?.user||null;
-    $('contaBtn').textContent=usuario?'Sair':'Entrar';
+    atualizarBotoes();
     await buscarReceitas();
   });
 })();
 </script>
 </body>
 </html>
+```[cite: 1]
+
+### 3. Desativar cadastro público
+No Supabase: **Authentication → Providers → Email** → desligue a opção de permitir novos cadastros.
